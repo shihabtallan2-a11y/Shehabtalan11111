@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8"><title>الموظفين</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="sidebar"><div class="logo"><h1>شركة شهاب طلان</h1></div>
+<a href="index.html" class="nav-link">🏠 لوحة التحكم</a><a href="employees.html" class="nav-link active">👨‍💼 الموظفين</a>
+<a href="workers.html" class="nav-link">👷 العمال</a><a href="delegates.html" class="nav-link">🚚 المندوبين</a>
+<a href="products.html" class="nav-link">📦 المنتجات</a><a href="finance.html" class="nav-link">💰 المالية</a>
+<a href="settings.html" class="nav-link">⚙️ الإعدادات</a></div>
+<div class="main"><div class="header"><h2>إدارة الموظفين</h2><button class="btn" onclick="openModal('emp')">+ إضافة موظف</button></div>
+<div class="table-box"><table id="empTable"><tr><th>م</th><th>الاسم</th><th>المنصب</th><th>القسم</th><th>الراتب</th><th>الجوال</th></tr></table></div></div>
+
+<div id="empModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('emp')">&times;</span>
+<h3 style="color:var(--gold)">إضافة موظف جديد</h3><form id="empForm">
+<label>الاسم</label><input type="text" id="empName" required>
+<label>رقم الجوال</label><input type="tel" id="empPhone" required>
+<label>المهنة</label><input type="text" id="empJob" required>
+<label>القسم</label><select id="empDept"><option>المبيعات</option><option>المالية</option></select>
+<label>الراتب</label><input type="number" id="empSalary" required>
+<button class="btn">حفظ</button></form></div></div>
+<script>
+let empCount=1; function openModal(t){document.getElementById(t+'Modal').style.display='block';}
+function closeModal(t){document.getElementById(t+'Modal').style.display='none';}
+document.getElementById('empForm').onsubmit=function(e){e.preventDefault();
+let row=`<tr><td>${empCount++}</td><td>${empName.value}</td><td>${empJob.value}</td><td>${empDept.value}</td><td>${empSalary.value} ر.س</td><td>${empPhone.value}</td></tr>`;
+empTable.innerHTML+=row; closeModal('emp'); this.reset(); alert('تمت الإضافة');}
+</script></body></html>

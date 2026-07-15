@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8"><title>المالية</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="sidebar"><div class="logo"><h1>شركة شهاب طلان</h1></div>
+<a href="index.html" class="nav-link">🏠 لوحة التحكم</a><a href="employees.html" class="nav-link">👨‍💼 الموظفين</a>
+<a href="workers.html" class="nav-link">👷 العمال</a><a href="delegates.html" class="nav-link">🚚 المندوبين</a>
+<a href="products.html" class="nav-link">📦 المنتجات</a><a href="finance.html" class="nav-link active">💰 المالية</a>
+<a href="settings.html" class="nav-link">⚙️ الإعدادات</a></div>
+<div class="main"><div class="header"><h2>الإدارة المالية</h2><button class="btn" onclick="openModal('fin')">+ خصم راتب</button></div>
+<div class="table-box"><table id="finTable"><tr><th>التاريخ</th><th>البيان</th><th>الاسم</th><th>المبلغ</th><th>الحالة</th></tr></table></div></div>
+
+<div id="finModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('fin')">&times;</span>
+<h3 style="color:var(--gold)">خصم راتب موظف</h3><form id="finForm">
+<label>اسم الموظف</label><input type="text" id="finName" required>
+<label>سبب الخصم</label><input type="text" id="finReason" required>
+<label>المبلغ</label><input type="number" id="finAmount" required>
+<label>التاريخ</label><input type="date" id="finDate" required>
+<button class="btn">حفظ الخصم</button></form></div></div>
+<script>
+document.getElementById('finForm').onsubmit=function(e){e.preventDefault();
+let row=`<tr><td>${finDate.value}</td><td>${finReason.value}</td><td>${finName.value}</td><td style="color:var(--red)">-${finAmount.value} ر.س</td><td><span class="badge red">مخصوم</span></td></tr>`;
+finTable.innerHTML+=row; closeModal('fin'); this.reset(); alert('تم خصم الراتب');}
+</script></body></html>

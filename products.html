@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="UTF-8"><title>المنتجات</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="sidebar"><div class="logo"><h1>شركة شهاب طلان</h1></div>
+<a href="index.html" class="nav-link">🏠 لوحة التحكم</a><a href="employees.html" class="nav-link">👨‍💼 الموظفين</a>
+<a href="workers.html" class="nav-link">👷 العمال</a><a href="delegates.html" class="nav-link">🚚 المندوبين</a>
+<a href="products.html" class="nav-link active">📦 المنتجات</a><a href="finance.html" class="nav-link">💰 المالية</a>
+<a href="settings.html" class="nav-link">⚙️ الإعدادات</a></div>
+<div class="main"><div class="header"><h2>إدارة المنتجات</h2><button class="btn" onclick="openModal('prod')">+ إضافة منتج</button></div>
+<div class="table-box"><table id="prodTable"><tr><th>الكود</th><th>اسم المنتج</th><th>الكمية</th><th>السعر</th><th>إجراء</th></tr></table></div></div>
+
+<div id="prodModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('prod')">&times;</span>
+<h3 style="color:var(--gold)">إضافة / خصم منتج</h3><form id="prodForm">
+<label>اسم المنتج</label><input type="text" id="prodName" required>
+<label>الكمية</label><input type="number" id="prodQty" required>
+<label>نوع العملية</label><select id="prodType"><option value="add">إضافة للمخزون</option><option value="minus">خصم من المخزون</option></select>
+<label>السعر</label><input type="number" id="prodPrice" required>
+<button class="btn">حفظ</button></form></div></div>
+<script>
+let prodCount=1;
+document.getElementById('prodForm').onsubmit=function(e){e.preventDefault();
+let qty = prodType.value=='add' ? prodQty.value : '-'+prodQty.value;
+let row=`<tr><td>P-${prodCount++}</td><td>${prodName.value}</td><td>${qty}</td><td>${prodPrice.value} ر.س</td><td><button class="btn">تعديل</button></td></tr>`;
+prodTable.innerHTML+=row; closeModal('prod'); this.reset(); alert('تمت العملية');}
+</script></body></html>
